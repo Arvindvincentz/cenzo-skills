@@ -13,6 +13,8 @@ A collection of reusable agent skills.
 | `grill-me` | Conduct a focused design and requirements interview to resolve ambiguity and edge cases before planning or coding. | [`skills/grill-me`](skills/grill-me) |
 | `safe-remove` | Safely remove dead code, unused files/exports, retired feature flags, and plugin assets with `BLOCKER`/`RISK`/`PATCHABLE` classification, dry-run planning, import verification, and auto-rollback. | [`skills/safe-remove`](skills/safe-remove) |
 | `refactor` | Improve code structure, readability, and maintainability without changing external behavior (from `github/awesome-copilot`). | [`skills/refactor`](skills/refactor) |
+| `play-store-submission` | Guide and validate Google Play Store release preparation and submission (from `almasumdev/awesome-mobile-agent-skills`). | [`skills/play-store-submission`](skills/play-store-submission) |
+| `dark-psychology-visual-hierarchy` | Enforce visual hierarchy grounded in perceptual psychology and behavioral reinforcement mechanics with metrics, accessibility, and compliance. | [`skills/dark-psychology-visual-hierarchy`](skills/dark-psychology-visual-hierarchy) |
 
 ## Install
 
