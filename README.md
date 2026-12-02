@@ -16,6 +16,9 @@ A collection of reusable agent skills.
 | `play-store-submission` | Guide and validate Google Play Store release preparation and submission (from `almasumdev/awesome-mobile-agent-skills`). | [`skills/play-store-submission`](skills/play-store-submission) |
 | `visual-hierarchy` | Enforce visual hierarchy grounded in perceptual psychology and behavioral reinforcement mechanics with metrics, accessibility, and compliance. | [`skills/visual-hierarchy`](skills/visual-hierarchy) |
 | `auth0` | Implement, audit, and troubleshoot Auth0 authentication, sessions, MFA, passkeys, SSO, Organizations, RBAC, and Universal Login across frameworks. | [`skills/auth0`](skills/auth0) |
+| `icon-manager` | Extract all project icons (local files, inline SVGs, and icon-library imports), audit exact paths and usage counts, and replace icons in place with optional git commit/push. | [`skills/icon-manager`](skills/icon-manager) |
+| `template-rebrand` | Rebrand a Next.js App Router project (and NestJS API) to a new brand across names, colors, logos, copy, metadata, emails, and seed data, then verify old names are gone. | [`skills/template-rebrand`](skills/template-rebrand) |
+| `i18n-localization` | Internationalization and localization patterns for detecting hardcoded strings, managing translations, locale files, and RTL support. | [`skills/i18n-localization`](skills/i18n-localization) |
 
 ## Install
 
