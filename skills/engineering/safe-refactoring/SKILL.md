@@ -39,6 +39,13 @@ Gradual, test-backed structural improvement and safe, verified removal of unused
 4. **Patch First, Delete Last (`--execute`):** Resolve every ledger item (`patched`, `deleted`, `no-change` with note, or `human`). Patch callers, barrel exports, and docs first; delete targets last only after confirmation.
 5. **Verify & Auto-Rollback:** Run `verify.py check --rollback-on-fail` (runs import resolution across relative paths, `tsconfig.json`/`jsconfig.json` aliases, local Python packages, and typecheckers such as `tsc --noEmit`, `dart analyze`, `pyright`, plus residual-reference and clean-tree checks).
 
+### Track C: Post-Diff Simplification Pass (After Feature / PR Edits)
+Run a focused 4-angle cleanup over `git diff` (recent changes only—do not touch unrelated files) while preserving behavior:
+1. **Dead Code & Unused Symbols:** Remove unused imports, variables, unreachable branches, and leftover debug logs introduced in the diff.
+2. **Duplicate Logic:** Extract a shared helper or parameterize repeated blocks if two or more new/edited blocks share the same logic.
+3. **Nesting & Control Flow:** Flatten deep `if/else` trees with guard clauses / early returns and replace repeated `if/elif` type/variant branches with a uniform mapping or table.
+4. **Over-Engineering Check:** Inline single-use wrappers, speculative abstractions, or premature config flags that add indirection without value; re-run tests after simplifying.
+
 ## Rules & Checklists
 
 ### Refactoring Golden Rules & Quality Checklist
