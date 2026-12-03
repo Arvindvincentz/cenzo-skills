@@ -3,12 +3,12 @@ name: visual-hierarchy
 description: Entry point and router for a 20-skill UI/UX system. Use when designing, reviewing, or fixing any interface — sets the intensity dial, enforces always-on invariants (one focal target, legible exits, 44px targets, contrast floor, reduced-motion, honesty), and tells you which category skill to load per task. Covers app, web, desktop.
 version: 5.0
 applies_to: ["mobile app", "web", "desktop", "design review", "growth audit", "design system"]
-loads: ["skills/*/SKILL.md"]
+loads: ["skills/ui-ux/uiux-*/SKILL.md"]
 ---
 
 # UI/UX System — Entry Point
 
-This file is the **router**, not the manual. The knowledge lives in `skills/<category>/SKILL.md` (20 category skills). Load only the categories the task actually touches; loading all of them dilutes the guidance and slows the work.
+This file is the **router**, not the manual. The knowledge lives in `skills/ui-ux/<category>/SKILL.md` (20 category skills). Load only the categories the task actually touches; loading all of them dilutes the guidance and slows the work.
 
 **Rule of the whole system:** you are not done when it looks right. You are done when the hierarchy is intentional, the states are all designed, the metric that justifies the pattern is instrumented, and its kill criterion is written down.
 
@@ -42,7 +42,7 @@ This file is the **router**, not the manual. The knowledge lives in `skills/<cat
 
 **Cross-cutting pairs:** 01+05 (salience), 02+03 (rhythm), 04+11 (contrast), 06+17 (state + speed), 07+12 (form copy), 13+04 (series color), 16+19 (loops + exit), 15+20 (platform tokens).
 
-**Pre-ship gate (run last):** `skills/uiux-ship-gate/SKILL.md` merges all 20 audits into one tiered verdict — 30 blockers, 29 should-fix, 14 notes, each IDed and traced to its skill. A review ends with a verdict (`REJECT` / `HOLD` / `SHIP`), not a list. It is the only checklist that decides a ship.
+**Pre-ship gate (run last):** `skills/ui-ux/uiux-ship-gate/SKILL.md` merges all 20 audits into one tiered verdict — 30 blockers, 29 should-fix, 14 notes, each IDed and traced to its skill. A review ends with a verdict (`REJECT` / `HOLD` / `SHIP`), not a list. It is the only checklist that decides a ship.
 
 ---
 
@@ -53,7 +53,7 @@ This file is the **router**, not the manual. The knowledge lives in `skills/<cat
 3. **Always load 01 and 05** for anything about what the eye sees first.
 4. **Always load 11** if the surface ships to users. It is not optional.
 5. **State which skills you loaded** in one line, so a reviewer can audit the coverage.
-6. **Run the gate last.** `skills/uiux-ship-gate/SKILL.md` — any open blocker is a no-ship. Open the owning skill only for the lines that fail; do not re-run the other 19 audits.
+6. **Run the gate last.** `skills/ui-ux/uiux-ship-gate/SKILL.md` — any open blocker is a no-ship. Open the owning skill only for the lines that fail; do not re-run the other 19 audits.
 
 ---
 
@@ -101,7 +101,7 @@ When two good rules fight, resolve downward and leave a comment naming the loser
 
 ## 6. Pre-Ship Gate (authoritative)
 
-The 20 per-skill audits collapse into **one** tiered gate: `skills/uiux-ship-gate/SKILL.md`. Run it last. It returns a verdict, not a list.
+The 20 per-skill audits collapse into **one** tiered gate: `skills/ui-ux/uiux-ship-gate/SKILL.md`. Run it last. It returns a verdict, not a list.
 
 | Verdict | Condition |
 |---|---|
