@@ -1,14 +1,14 @@
 # cenzo-skills
 
-A collection of 49 reusable agent skills, organized by category with zero duplicates.
+A collection of 50 reusable agent skills, organized by category with zero duplicates.
 
 ## Categorized Skills (`skills/<category>/`)
 
-27 engineering, workflow, security, frontend, backend, and growth skills across 8 categories (synthesized without duplicates from `gstack`, `skills-main`, `ECC`, `android/skills`, `awesome-mobile-agent-skills`, `app-store-compliance`, and local/global skill packs):
+28 engineering, workflow, security, frontend, backend, and growth skills across 8 categories (synthesized without duplicates from `gstack`, `skills-main`, `ECC`, `android/skills`, `awesome-mobile-agent-skills`, `app-store-compliance`, and local/global skill packs):
 
 | Category | Skills | Path |
 |---|---|---|
-| **Engineering** | `code-review`, `architecture-planning`, `systematic-debugging`, `safe-refactoring`, `feature-relocation`, `mobile-android`, `spike` | [`skills/engineering`](skills/engineering) |
+| **Engineering** | `code-review`, `architecture-planning`, `systematic-debugging`, `safe-refactoring`, `feature-relocation`, `mobile-android`, `spike`, `agentic-ai` | [`skills/engineering`](skills/engineering) |
 | **Workflow & Meta** | `compact`, `grill-me`, `handoff` | [`skills/workflow-meta`](skills/workflow-meta) |
 | **Testing & QA** | `testing-qa`, `browser-automation` | [`skills/testing-qa`](skills/testing-qa) |
 | **Security** | `security-audit`, `auth0` | [`skills/security`](skills/security) |
