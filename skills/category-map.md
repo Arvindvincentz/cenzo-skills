@@ -9,29 +9,29 @@ The skill has two layers. This file is the join.
 
 | # | File | Skill id used in cross-references | Decides |
 |---|---|---|---|
-| 01 | `01-perceptual-foundations.md` | `cenzo-perceptual-foundations` | salience, grouping, attention, cognitive load |
-| 02 | `02-layout-grid-spacing.md` | `cenzo-layout-grid-spacing` | grid, spacing scale, rhythm, density, containers |
-| 03 | `03-typography.md` | `cenzo-typography` | type scale, measure, leading, pairing, loading, i18n |
-| 04 | `04-color-systems.md` | `cenzo-color-systems` | tokens, contrast, dark mode, colourblind safety |
-| 05 | `05-visual-hierarchy.md` | `cenzo-visual-hierarchy` | focal target, weight budget, exit inversion |
-| 06 | `06-interaction-states.md` | `cenzo-interaction-states` | control + view states, feedback timing |
-| 07 | `07-forms-validation.md` | `cenzo-forms-validation` | fields, validation timing, errors, destructive confirms |
-| 08 | `08-navigation-ia.md` | `cenzo-navigation-ia` | shells, wayfinding, search, back behaviour |
-| 09 | `09-motion.md` | `cenzo-motion` | durations, easing, choreography, reduced motion |
-| 10 | `10-responsive-adaptive.md` | `cenzo-responsive-adaptive` | breakpoints, fluid type, targets, safe areas |
-| 11 | `11-accessibility.md` | `cenzo-accessibility` | WCAG 2.2, focus, ARIA, targets, testing |
-| 12 | `12-content-ux-writing.md` | `cenzo-content-ux-writing` | labels, errors, empty states, tone, localisation |
-| 13 | `13-dataviz.md` | `cenzo-dataviz` | encoding, axes, series colour, charts vs tables |
-| 14 | `14-components-patterns.md` | `cenzo-components-patterns` | which control, overlays, containers, feedback |
-| 15 | `15-design-systems-tokens.md` | `cenzo-design-systems-tokens` | token tiers, component API, docs, governance |
-| 16 | `16-flows-onboarding.md` | `cenzo-flows-onboarding` | activation, onboarding, upgrade, checkout, recovery |
-| 17 | `17-performance-perceived.md` | `cenzo-performance-perceived` | latency bands, skeletons, CLS/INP, loading |
-| 18 | `18-research-testing.md` | `cenzo-research-testing` | heuristics, tests, metrics, A/B, worked audits |
-| 19 | `19-persuasion-ethics.md` | `cenzo-persuasion-ethics` | loops, dark patterns, regulation, off-ramp |
-| 20 | `20-platform-conventions.md` | `cenzo-platform-conventions` | iOS/Android/Windows/web idioms and levers |
-| — | `ship-gate.md` | `cenzo-ship-gate` | 30 blockers / 29 should-fix / 14 notes → verdict |
+| 01 | `01-perceptual-foundations.md` | `uiux-perceptual-foundations` | salience, grouping, attention, cognitive load |
+| 02 | `02-layout-grid-spacing.md` | `uiux-layout-grid-spacing` | grid, spacing scale, rhythm, density, containers |
+| 03 | `03-typography.md` | `uiux-typography` | type scale, measure, leading, pairing, loading, i18n |
+| 04 | `04-color-systems.md` | `uiux-color-systems` | tokens, contrast, dark mode, colourblind safety |
+| 05 | `05-visual-hierarchy.md` | `uiux-visual-hierarchy` | focal target, weight budget, exit inversion |
+| 06 | `06-interaction-states.md` | `uiux-interaction-states` | control + view states, feedback timing |
+| 07 | `07-forms-validation.md` | `uiux-forms-validation` | fields, validation timing, errors, destructive confirms |
+| 08 | `08-navigation-ia.md` | `uiux-navigation-ia` | shells, wayfinding, search, back behaviour |
+| 09 | `09-motion.md` | `uiux-motion` | durations, easing, choreography, reduced motion |
+| 10 | `10-responsive-adaptive.md` | `uiux-responsive-adaptive` | breakpoints, fluid type, targets, safe areas |
+| 11 | `11-accessibility.md` | `uiux-accessibility` | WCAG 2.2, focus, ARIA, targets, testing |
+| 12 | `12-content-ux-writing.md` | `uiux-content-ux-writing` | labels, errors, empty states, tone, localisation |
+| 13 | `13-dataviz.md` | `uiux-dataviz` | encoding, axes, series colour, charts vs tables |
+| 14 | `14-components-patterns.md` | `uiux-components-patterns` | which control, overlays, containers, feedback |
+| 15 | `15-design-systems-tokens.md` | `uiux-design-systems-tokens` | token tiers, component API, docs, governance |
+| 16 | `16-flows-onboarding.md` | `uiux-flows-onboarding` | activation, onboarding, upgrade, checkout, recovery |
+| 17 | `17-performance-perceived.md` | `uiux-performance-perceived` | latency bands, skeletons, CLS/INP, loading |
+| 18 | `18-research-testing.md` | `uiux-research-testing` | heuristics, tests, metrics, A/B, worked audits |
+| 19 | `19-persuasion-ethics.md` | `uiux-persuasion-ethics` | loops, dark patterns, regulation, off-ramp |
+| 20 | `20-platform-conventions.md` | `uiux-platform-conventions` | iOS/Android/Windows/web idioms and levers |
+| — | `ship-gate.md` | `uiux-ship-gate` | 30 blockers / 29 should-fix / 14 notes → verdict |
 
-**Cross-reference rule:** where a doctrine doc says `` `cenzo-typography` §11 ``, read it as `03-typography.md` section 11 — same document, packaged under this skill.
+**Cross-reference rule:** where a doctrine doc says `` `uiux-typography` §11 ``, read it as `03-typography.md` section 11 — same document, packaged under this skill.
 
 ## 2. Doctrine → catalogue queries
 
@@ -79,7 +79,7 @@ These documents are authored **here**, in `src/ui-ux-pro-max/references/domains/
 |---|---|
 | `cli/assets/references/domains/` | `npm run sync:assets` — `src/` → `cli/assets/` |
 | the plugin copy — `references/domains/` beside the plugin's `SKILL.md` | `npm run sync:assets` — `src/` → plugin copy |
-| standalone `skills/cenzo-<category>/` set, outside this repo | that set's own sync script, which reads from here |
+| standalone `skills/uiux-<category>/` set, outside this repo | that set's own sync script, which reads from here |
 
 ```bash
 npm run sync:assets     # fan out src/ to both mirrors
