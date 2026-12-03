@@ -13,6 +13,7 @@ sources:
   - .agents/skills/deployment-procedures/SKILL.md
   - .agents/skills/play-store-submission/SKILL.md
   - mjmirza/app-store-compliance
+  - ECC-main/ECC-main/skills/windows-desktop-e2e/SKILL.md
 ---
 
 # Unified Deployment & Release Workflow
@@ -71,6 +72,13 @@ Choose the strategy matching risk and platform:
 - **Cross-Cutting & 2026 Regulatory Gates:**
   - **UGC & Families:** If user-generated content exists, ship reporting, filtering, and blocking before launch; for child-directed apps, use Families-certified SDKs only, disable behavioral ads to minors, and comply with COPPA.
   - **Regional Compliance:** For EU/US/global releases, satisfy EU AI Act AI-disclosure, DSA trader status, European Accessibility Act, US state age-assurance / 18+ gating, and Play Console regional payments forms (e.g., Japan payments authorization).
+
+### 7. Desktop Track: Windows, macOS & Electron / Tauri
+- **Windows:** Sign installers/binaries (`MSIX`, `NSIS`, `Inno Setup`) with Authenticode / Trusted Signing to prevent SmartScreen blocks; expose stable `AutomationId` / `AccessibleName` on native controls (`pywinauto` UIA for WPF/WinForms/Qt; Playwright/CDP for Electron/WebView2).
+- **macOS (Direct DMG vs. Mac App Store):**
+  - *Direct Distribution:* Sign with Developer ID, notarize via `notarytool`, and staple the `.dmg`/`.pkg` before shipping.
+  - *Mac App Store (Apple 2.4.5):* Enable App Sandbox, package as a self-contained Xcode bundle (no 3rd-party installers), no auto-launch or unconsented Dock/desktop shortcuts, no downloading standalone executables/kexts, no `setuid`/root escalation, and no non-App-Store auto-updaters.
+- **Auto-Updates:** Use signed update feeds (`electron-updater`, Tauri updater) for direct builds; disable custom updaters for Store builds.
 
 ## Rules & Checklists
 
