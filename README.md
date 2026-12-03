@@ -48,19 +48,19 @@ All 20 UI/UX category skills, the entry-point router, and the pre-ship gate live
 | `uiux-platform-conventions` | iOS, Android, Windows, and web idioms, gestures, and platform chrome. | [`skills/ui-ux/uiux-platform-conventions`](skills/ui-ux/uiux-platform-conventions) |
 | `uiux-ship-gate` | Pre-ship gate (30 blockers / 29 should-fix / 14 notes → REJECT/HOLD/SHIP). | [`skills/ui-ux/uiux-ship-gate`](skills/ui-ux/uiux-ship-gate) |
 
-## Unified Skills (`skills/<category>/`)
+## Categorized Skills (`skills/<category>/`)
 
-18 unified skills consolidating overlapping workflows across `gstack`, `skills-main`, `ECC`, and local/global skill packs:
+18 consolidated skills across 7 categories (synthesized without duplicates from `gstack`, `skills-main`, `ECC`, and local/global skill packs):
 
-| Category | Unified Skill | Path |
+| Category | Skills | Path |
 |---|---|---|
-| **Engineering** | `unified-code-review`, `unified-planning`, `unified-debugging`, `unified-refactoring` | [`skills/engineering`](skills/engineering) |
-| **Testing & QA** | `unified-testing-qa`, `unified-browser-automation` | [`skills/testing-qa`](skills/testing-qa) |
-| **Security** | `unified-security-audit` | [`skills/security`](skills/security) |
-| **Frontend & Design** | `unified-frontend-design`, `unified-react-nextjs` | [`skills/frontend-design`](skills/frontend-design) |
-| **Backend & Data** | `unified-database-sql`, `unified-python`, `unified-mcp-builder` | [`skills/backend-data`](skills/backend-data) |
-| **Performance & Ops** | `unified-performance`, `unified-deployment` | [`skills/performance-ops`](skills/performance-ops) |
-| **Content, Growth & Meta** | `unified-documentation`, `unified-i18n`, `unified-seo-geo`, `unified-skill-authoring` | [`skills/content-growth-meta`](skills/content-growth-meta) |
+| **Engineering** | `code-review`, `architecture-planning`, `systematic-debugging`, `safe-refactoring` | [`skills/engineering`](skills/engineering) |
+| **Testing & QA** | `testing-qa`, `browser-automation` | [`skills/testing-qa`](skills/testing-qa) |
+| **Security** | `security-audit` | [`skills/security`](skills/security) |
+| **Frontend & Design** | `frontend-design`, `react-nextjs` | [`skills/frontend-design`](skills/frontend-design) |
+| **Backend & Data** | `database-sql`, `python-engineering`, `mcp-builder` | [`skills/backend-data`](skills/backend-data) |
+| **Performance & Ops** | `performance-benchmarking`, `release-deployment` | [`skills/performance-ops`](skills/performance-ops) |
+| **Content, Growth & Meta** | `documentation`, `i18n-sync`, `seo-geo`, `skill-authoring` | [`skills/content-growth-meta`](skills/content-growth-meta) |
 
 ## Install
 
