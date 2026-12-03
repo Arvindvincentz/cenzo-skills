@@ -1,6 +1,6 @@
 ---
 name: release-deployment
-description: "Plan, prepare, ship, land, verify, and roll back software releases across CI/CD pipelines, containers, cloud platforms, PR-to-production workflows, and Google Play Store submissions. Use when shipping a feature branch, merging and deploying PRs, configuring Docker/CI/CD/health checks, executing production releases, or submitting Android App Bundles."
+description: "Plan, prepare, ship, land, verify, and roll back software releases across CI/CD pipelines, containers, cloud platforms, PR-to-production workflows, and mobile store submissions (Google Play & Apple App Store). Use when shipping a feature branch, merging and deploying PRs, configuring Docker/CI/CD/health checks, executing production releases, or auditing/submitting iOS and Android apps."
 sources:
   - gstack-main/gstack-main/ship/SKILL.md
   - gstack-main/gstack-main/ship/sections/preflight.md
@@ -12,6 +12,7 @@ sources:
   - ECC-main/ECC-main/skills/deployment-patterns/SKILL.md
   - .agents/skills/deployment-procedures/SKILL.md
   - .agents/skills/play-store-submission/SKILL.md
+  - mjmirza/app-store-compliance
 ---
 
 # Unified Deployment & Release Workflow
@@ -55,10 +56,21 @@ Choose the strategy matching risk and platform:
 - **Trigger Immediately When:** Service is down, critical errors spike, or performance degrades >50%. Speed over perfection—rollback first, investigate after stability.
 - **Git/Platform Rollback:** Require a clean worktree on base; inspect parent count (`git revert -m 1` for merge commits, `git revert` for confirmed squash, newest-first range for rebase—stop if unknown). Use platform undo (`kubectl rollout undo`, `vercel rollback`, `railway up --commit`, reversible DB rollback). Only mark `REVERTED` once rollback deploy + canary pass; otherwise `ROLLBACK PENDING`.
 
-### 6. Mobile Track: Google Play Store Submission
-- **Packaging & Signing:** Build `.aab` (`./gradlew bundleRelease`), enable Play App Signing, keep upload key in HSM/CI secrets (never in repo), and update `targetSdk` annually per Play policy (e.g., API 34+).
-- **Compliance:** Audit Data Safety form per SDK/release, provide accessible in-app + web account deletion, declare runtime permissions and Android 14+ `foregroundServiceType`, and localize store listings/assets.
-- **Rollout:** Advance through Internal (≤100 testers) → Closed (20+ testers for 14 days for new personal accounts) → Open testing; review automated Pre-Launch Report; roll out to production in stages (`5% → 10% → 20% → 50% → 100%` over ≥1 day/step) with Play Console Halt criteria and server-side kill switches.
+### 6. Mobile Track: Google Play & Apple App Store Submission
+- **Top Rejection Causes Across Both Stores:**
+  1. **Demo Account & Live Backend:** Provide working demo credentials in Review Notes / Play test instructions, and keep the production backend live throughout the review window.
+  2. **Runtime vs. Declaration Mismatch:** Audit actual runtime data flows (including every third-party SDK) so Google Data Safety and Apple Privacy Nutrition Labels match reality—this is the #1 rejection cause on both stores.
+- **Google Play Store (Android):**
+  - **Packaging & Signing:** Build `.aab` (`./gradlew bundleRelease`), enable Play App Signing, keep upload key in HSM/CI secrets (never in repo), and meet the current required `targetSdk`.
+  - **Restricted Permissions & APIs:** Justify or drop high-risk permissions (`MANAGE_EXTERNAL_STORAGE`, `AccessibilityService`, `SMS`/`Call Log`, `Health Connect`), add prominent disclosure for Background Location, and declare Android 14+ `foregroundServiceType`.
+  - **Monetization, Donations & Chargebacks:** Use Play Billing for digital goods; remove in-app donation links (Ko-fi, Patreon, GitHub Sponsors, PayPal) unless tax-exempt 501(c)(3); handle `PendingRefundReviewNotification` / Review Refund API within 24h; disclose ongoing subscription eligibility/post-promo pricing.
+  - **Account & Rollout:** New personal accounts require **12+ testers for 14 consecutive days** in Closed Testing before production; review the Pre-Launch Report; roll out in stages (`5% → 10% → 20% → 50% → 100%` over ≥1 day/step) with Play Console Halt criteria. Note: Google escalates repeat violations to account suspension/termination—**never resubmit an unchanged build**.
+- **Apple App Store (iOS / macOS):**
+  - **Privacy & Auth:** Include `PrivacyInfo.xcprivacy` (Privacy Manifest) and declare Required Reason APIs; provide **Sign in with Apple** if any third-party social login is offered; provide in-app + web account deletion.
+  - **Payments & Metadata:** Use StoreKit/IAP for digital goods (no unapproved external payment links); include EULA/Terms & support URLs; ensure screenshots show the app in use (not splash/login), no other-platform mentions or unshipped feature promises, and complete age-rating & export-compliance questions.
+- **Cross-Cutting & 2026 Regulatory Gates:**
+  - **UGC & Families:** If user-generated content exists, ship reporting, filtering, and blocking before launch; for child-directed apps, use Families-certified SDKs only, disable behavioral ads to minors, and comply with COPPA.
+  - **Regional Compliance:** For EU/US/global releases, satisfy EU AI Act AI-disclosure, DSA trader status, European Accessibility Act, US state age-assurance / 18+ gating, and Play Console regional payments forms (e.g., Japan payments authorization).
 
 ## Rules & Checklists
 
@@ -68,16 +80,16 @@ Choose the strategy matching risk and platform:
 - [ ] **Health & Observability:** `/health` (and detailed dependency checks) plus K8s `livenessProbe`/`readinessProbe`/`startupProbe` configured; structured JSON logs without PII; metrics, alerts, and uptime checks active.
 - [ ] **Data & Rollback:** Migrations are backward-compatible and tested on production-sized data; previous image/artifact tagged; rollback plan tested and monitoring window staffed (5m active, 15m stable, 1h confirm, next-day review).
 
-### Play Store Pre-Submission Checklist
-- [ ] `.aab` built, Play Signing enabled, `applicationId` matches Play Console, upload key secured.
-- [ ] `targetSdk` compliant; runtime permissions, foreground service types, and sensitive permission declarations filed.
-- [ ] Data Safety form matches current SDKs; account deletion URL/in-app flow live; privacy policy URL set.
-- [ ] Tested on lower tracks, Pre-Launch Report clear, staged rollout + halt SLO configured.
+### Mobile Store Pre-Submission Checklist (Google Play & App Store)
+- [ ] **Core Blockers:** Working demo account + live backend verified; privacy policy URL + in-app/web account deletion live; Privacy Labels / Data Safety form audited against every SDK.
+- [ ] **Android / Play:** `.aab` built, Play Signing enabled, `applicationId` matches Play Console, upload key secured; `targetSdk` compliant; sensitive permissions (`foregroundServiceType`, background location, All Files, Accessibility, Health Connect) justified; IARC rating & Play Billing/donation rules verified; 12-tester/14-day closed test (if new personal account) + Pre-Launch Report clear + staged rollout configured.
+- [ ] **iOS / App Store:** `PrivacyInfo.xcprivacy` & Required Reason APIs declared; Sign in with Apple present (if 3rd-party login exists); StoreKit IAP + EULA/support URLs set; screenshots show real in-app usage; age rating & export compliance answered.
+- [ ] **UGC & Regional:** Moderation (report/filter/block) active for UGC; EU/US regulatory disclosures (AI, DSA, EAA, COPPA/age-assurance) satisfied.
 
 ## Anti-Patterns
 
 - **Never infer deployment success from merge or HTTP 200 alone** without matching `DEPLOY_SHA`/release evidence.
 - **Never force-push, bypass CI/branch protection, use `:latest` Docker tags, run containers as root, or commit secrets/upload keys.**
 - **Never deploy without a backup/rollback plan, skip staging, batch multiple unrelated risky changes, or deploy on Friday and walk away.**
-- **Never push an Android release straight to 100% production** or add SDKs without updating the Data Safety form.
+- **Never push an Android release straight to 100% production**, add SDKs without updating Data Safety / Privacy Labels, or **resubmit an unchanged build after a rejection**.
 - **Never fabricate passes or silently hide skipped checks/unknown states.**
